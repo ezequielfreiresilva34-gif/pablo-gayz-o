@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap");
+/* Tema moderno e alegre: azul e verde, cantos bem arredondados, botões "gordinhos".
+   login.html e index.html usam este arquivo. O tema anterior está em estilo-classico.css:
+   para voltar, troque href="estilo.css" por href="estilo-classico.css" nas duas páginas. */
+:root{--bg:#E9F6F4;--card:#fff;--ink:#17324D;--mut:#5A7186;--line:#CFE5E0;--blue:#2563C8;--blue-d:#1A4C9B;--green:#138A63;--green-d:#0D6B4C;--sun:#FFC93C;--err:#C62F2F;--ok:#0D6B4C;--alto:#D64545;--medio:#FFC93C;--baixo:#178A5C;--head:Fredoka,"Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:linear-gradient(160deg,#E3F1FF 0%,#E7F8EE 100%) fixed}
+h1,h2{font-family:var(--head);font-weight:600}
+button,input,select,textarea{font-family:inherit}
+input,select,textarea{color:var(--ink);padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:.95rem}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 4px rgba(37,99,200,.18)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);color:#fff;border:0;border-radius:999px;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 4px 0 var(--blue-d);transition:transform .1s}
+.pri:hover{transform:translateY(-1px)}
+.pri:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+.sec{background:#fff;color:var(--green-d);border:2px solid var(--green);border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer}
+.sec:hover{background:var(--green);color:#fff}
+.mut{color:var(--mut);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.pri{transition:none}}
+
+/* ===== Login ===== */
+.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.login .side{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--blue) 0%,var(--green) 100%);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:flex-end}
+.login .side::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.14);top:-80px;right:-70px}
+.login .side::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,201,60,.9);top:150px;left:-50px}
+.login .side h1,.login .side p{position:relative;z-index:1}
+.login .side h1{font-size:2.7rem;line-height:1.1;margin:0 0 14px;font-weight:700;max-width:14ch}
+.login .side p{margin:0;font-size:1.05rem;max-width:36ch}
+.login .panel{display:flex;flex-direction:column;padding:20px 28px}
+.login .lang{align-self:flex-end;display:flex;gap:4px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px}
+.login .lang button{border:0;background:transparent;color:var(--mut);padding:5px 14px;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer}
+.login .lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.login .center{flex:1;display:grid;place-items:center}
+.login .card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:32px;width:min(420px,100%);box-shadow:0 8px 0 rgba(37,99,200,.1)}
+.login h2{margin:0 0 4px;font-size:2rem;color:var(--blue)}
+.login .sub{margin:0 0 22px;color:var(--mut);font-size:.95rem}
+.login form[hidden]{display:none}
+.login label{display:block;font-size:.88rem;font-weight:600;color:var(--mut);margin-bottom:14px}
+.login input,.login select{display:block;width:100%;margin-top:4px}
+.login .pw{position:relative;display:block}
+.login .pw button{position:absolute;right:8px;top:50%;transform:translateY(-10%);background:none;border:0;color:var(--blue);font-weight:700;font-size:.8rem;cursor:pointer;padding:6px}
+.login .pw input{padding-right:76px}
+.login .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:.88rem;gap:8px}
+.login .row label{display:flex;gap:6px;align-items:center;margin:0}
+.login .row input{width:auto;margin:0}
+.login .pri{width:100%;padding:13px;font-size:1.05rem}
+.login .link{background:none;border:0;color:var(--blue);font-weight:700;font-size:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.login .alt{margin:18px 0 0;text-align:center;font-size:.92rem;color:var(--mut)}
+.login #msg{min-height:1.4em;margin:0 0 12px;font-size:.9rem;font-weight:700}
+.login #msg.err{color:var(--err)}.login #msg.ok{color:var(--ok)}
+@media(max-width:760px){.login{grid-template-columns:1fr}.login .side{padding:32px 28px;min-height:200px}.login .side h1{font-size:2rem}.login .side::after{top:auto;bottom:-70px;left:auto;right:30px}}
+
+/* ===== Painel ===== */
+.painel header{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue) 0%,var(--green) 100%);color:#fff;padding:24px 16px 0}
+.painel header::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12);top:-90px;right:8%}
+.painel header::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,201,60,.85);top:20px;right:calc(8% + 190px)}
+.painel .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto}
+.painel .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.painel .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.88rem;font-weight:600}
+.painel .lang{display:flex;gap:4px;background:rgba(255,255,255,.2);border-radius:999px;padding:3px}
+.painel .lang button{border:0;background:transparent;color:#fff;padding:4px 12px;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer}
+.painel .lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.painel .sair{background:transparent;border:2px solid #fff;color:#fff;border-radius:999px;padding:3px 14px;font-weight:700;font-size:.8rem;cursor:pointer}
+.painel .sair:hover{background:#fff;color:var(--blue)}
+.painel h1{margin:0 0 4px;font-size:2.1rem;line-height:1.15;font-weight:700}
+.painel header p{margin:0 0 18px;max-width:60ch;font-size:1.02rem}
+.painel nav{display:flex;gap:6px;flex-wrap:wrap}
+.painel nav button{background:rgba(255,255,255,.18);border:0;color:#fff;font-weight:700;font-size:.95rem;padding:10px 20px;cursor:pointer;border-radius:16px 16px 0 0}
+.painel nav button:hover{background:rgba(255,255,255,.3)}
+.painel nav button[aria-selected=true]{background:#E6F4F4;color:var(--blue)}
+.painel main{padding:24px 16px 56px}
+.painel section[hidden]{display:none}
+.painel .box{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px;box-shadow:0 5px 0 rgba(37,99,200,.08)}
+.painel h2{font-size:1.4rem;margin:0 0 14px;color:var(--blue)}
+.painel .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.painel label{display:flex;flex-direction:column;font-size:.88rem;font-weight:600;color:var(--mut);gap:4px;flex:1;min-width:140px}
+.painel .pri{padding:10px 22px}
+.painel .sec{padding:6px 14px}
+.painel .scroll{overflow-x:auto}
+.painel table{width:100%;border-collapse:collapse;min-width:560px}
+.painel th,.painel td{text-align:left;padding:11px 8px;border-bottom:2px solid #E4F0ED;font-size:.93rem;vertical-align:middle}
+.painel th{color:var(--green-d);font-family:var(--head);font-weight:600;font-size:.9rem}
+.painel .badge{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;font-size:.8rem;color:#fff}
+.painel .alto{background:var(--alto)}.painel .medio{background:var(--medio);color:#4A3500}.painel .baixo{background:var(--baixo)}
+.painel tr.r-alto td:first-child{border-left:6px solid var(--alto)}
+.painel tr.r-medio td:first-child{border-left:6px solid var(--medio)}
+.painel .empty{padding:26px;text-align:center;color:var(--mut)}
+.painel .list{list-style:none;margin:0;padding:0}
+.painel .list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid #E4F0ED;flex-wrap:wrap}
+.painel dialog{border:0;border-radius:26px;padding:24px;width:min(460px,92vw);background:var(--card);color:var(--ink);box-shadow:0 14px 44px rgba(23,50,77,.3)}
+.painel dialog::backdrop{background:rgba(23,50,77,.5)}
+.painel dialog .row{margin-top:14px}
